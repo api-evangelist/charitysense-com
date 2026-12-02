@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-CharitySense is a product of Osci Labs LLC (US) with two public surfaces. charitysense.com is an edge-AI verification platform that plugs into cameras already installed at funded hospitals, schools, water wells and orphanages, processes video on-device, and gives donors, foundations, NGOs and governments live dashboards proving a funded project is actually running. data.charitysense.com is CharitySense Data, an agent-ready nonprofit due-diligence API over public IRS Form 990 filings for about 2.2 million U.S. nonprofits: charity search, bounded profile pages with lazily fetched sections, filing history, money-network and grant-flow evidence, related-organization discovery, dataset statistics and a paid assistant. It is a 21-operation OpenAPI 3.1.0 contract at https://data.charitysense.com/openapi.yaml; research reads need no key (1,000 per UTC day), Advanced operations need a paid key. The host also serves an RFC 9727 API catalog, an A2A-shaped agent card, ai-plugin.json and llms.txt.
+CharitySense is a product of Osci Labs LLC (US) with two public surfaces. charitysense.com is an edge-AI verification platform that plugs into cameras already installed at funded hospitals, schools, water wells and orphanages, processes video on-device, and gives donors, foundations, NGOs and governments live dashboards proving a funded project is actually running. data.charitysense.com is CharitySense Data, an agent-ready nonprofit due-diligence API over public IRS Form 990 filings for U.S. nonprofits: charity search, bounded profile pages with lazily fetched sections, filing history, money-network and grant-flow evidence, related-organization discovery, durable AI research jobs, dataset statistics and a paid assistant, described by an OpenAPI 3.1.0 contract at https://data.charitysense.com/openapi.yaml. It also runs an official hosted MCP server (Streamable HTTP) at https://data.charitysense.com/mcp, listed in the official MCP Registry as io.github.oscilabs/charitysense, and serves an RFC 9727 API catalog, an A2A agent card, mcp.json and llms.txt.
 
 **Areas:** Non-Profit · Charities · Due Diligence · IRS Form 990 · Donor Research · Grants · Philanthropy · Open Data · Agents · A2A · Impact Verification · Edge AI
 
@@ -74,11 +74,11 @@ Everything profiled for CharitySense is published on APIs.io rather than in this
 
 ### APIs (5)
 
-- [CharitySense Assistant API](https://apis.io/apis/charitysense-com/charitysense-com-assistant-api/) — Paid Advanced operations. Each request consumes the token's daily Advanced allowance.
 - [CharitySense Dataset API](https://apis.io/apis/charitysense-com/charitysense-com-dataset-api/) — Service health and published dataset statistics. Statistics and top lists consume the Advanced allowance.
 - [CharitySense Discovery API](https://apis.io/apis/charitysense-com/charitysense-com-discovery-api/) — Identity search and related-organization discovery.
 - [CharitySense Profiles API](https://apis.io/apis/charitysense-com/charitysense-com-profiles-api/) — Canonical overlay profile and filing resources.
 - [CharitySense Usage API](https://apis.io/apis/charitysense-com/charitysense-com-usage-api/) — Authenticated token allowance and UTC-day usage.
+- [CharitySense Assistant API](https://apis.io/apis/charitysense-com/charitysense-com-assistant-api/) — Paid Advanced operations. Each request consumes the token's daily Advanced allowance.
 
 ### Published properties
 
@@ -94,32 +94,75 @@ Model Context Protocol servers that expose the API to agents.
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Charitysense Com Agentic Access](https://apis.io/agentic-access/charitysense-com/charitysense-com-agentic-access/)
+- [CharitySense Agentic Access](https://apis.io/agentic-access/charitysense-com/charitysense-com-agentic-access/)
+
+#### JSON Schema (20)
+
+The data models the API reads and writes.
+
+- [AgentFeedbackRequest](https://apis.io/schemas/charitysense-com/charitysense-com-agent-feedback-request/)
+- [AssistantCapabilities](https://apis.io/schemas/charitysense-com/charitysense-com-assistant-capabilities/)
+- [AssistantChatRequest](https://apis.io/schemas/charitysense-com/charitysense-com-assistant-chat-request/)
+- [AwardList](https://apis.io/schemas/charitysense-com/charitysense-com-award-list/)
+- [CharityPage](https://apis.io/schemas/charitysense-com/charitysense-com-charity-page/)
+- [CharityQuestionRequest](https://apis.io/schemas/charitysense-com/charitysense-com-charity-question-request/)
+- [CharitySection](https://apis.io/schemas/charitysense-com/charitysense-com-charity-section/)
+- [CohortFunderList](https://apis.io/schemas/charitysense-com/charitysense-com-cohort-funder-list/)
+- [DiligenceSummary](https://apis.io/schemas/charitysense-com/charitysense-com-diligence-summary/)
+- [DiscoveryResults](https://apis.io/schemas/charitysense-com/charitysense-com-discovery-results/)
+- [FeedbackResult](https://apis.io/schemas/charitysense-com/charitysense-com-feedback-result/)
+- [FunderList](https://apis.io/schemas/charitysense-com/charitysense-com-funder-list/)
+- [GranteeList](https://apis.io/schemas/charitysense-com/charitysense-com-grantee-list/)
+- [Health](https://apis.io/schemas/charitysense-com/charitysense-com-health/)
+- [QuestionResult](https://apis.io/schemas/charitysense-com/charitysense-com-question-result/)
+- [SearchResults](https://apis.io/schemas/charitysense-com/charitysense-com-search-results/)
+- [Stats](https://apis.io/schemas/charitysense-com/charitysense-com-stats/)
+- [SubawardList](https://apis.io/schemas/charitysense-com/charitysense-com-subaward-list/)
+- [TopLists](https://apis.io/schemas/charitysense-com/charitysense-com-top-lists/)
+- [UsageSummary](https://apis.io/schemas/charitysense-com/charitysense-com-usage-summary/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Charitysense Com Context](https://apis.io/jsonld/charitysense-com/charitysense-com-context/)
 
 #### Overlays (1)
 
 OpenAPI overlays, including conversational phrasing for each operation.
 
-- [Charitysense Com Data Api Overlay](https://apis.io/overlays/charitysense-com/charitysense-com-data-api-overlay/)
+- [CharitySense Data Api Overlay](https://apis.io/overlays/charitysense-com/charitysense-com-data-api-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [CharitySense API Rules](https://apis.io/rules/charitysense-com/charitysense-com-rules/)
 
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Charitysense Com Authentication](https://apis.io/security/charitysense-com/charitysense-com-authentication/)
-- [Charitysense Com Domain Security](https://apis.io/security/charitysense-com/charitysense-com-domain-security/)
+- [CharitySense Authentication](https://apis.io/security/charitysense-com/charitysense-com-authentication/)
+- [CharitySense Domain Security](https://apis.io/security/charitysense-com/charitysense-com-domain-security/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Charitysense Com Plans Pricing](https://apis.io/plans/charitysense-com/charitysense-com-plans-pricing/)
+- [CharitySense Plans Pricing](https://apis.io/plans/charitysense-com/charitysense-com-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Charitysense Com Rate Limits](https://apis.io/rate-limits/charitysense-com/charitysense-com-rate-limits/)
+- [CharitySense Rate Limits](https://apis.io/rate-limits/charitysense-com/charitysense-com-rate-limits/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [CharitySense Finops](https://apis.io/finops/charitysense-com/charitysense-com-finops/)
 
 ## Where to find this API
 
